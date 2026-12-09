@@ -4,14 +4,8 @@ from app.main import app
 client = TestClient(app)
 
 
-def test_dashboard_summary():
-    login = client.post("/auth/login", json={"email": "sema@example.com", "password": "1234"})
-    token = login.json()["access_token"]
-
-    response = client.get(
-        "/dashboard/summary",
-        headers={"Authorization": f"Bearer {token}"}
-    )
+def test_dashboard_summary(auth_headers):
+    response = client.get("/dashboard/summary", headers=auth_headers)
     assert response.status_code == 200
     data = response.json()
     assert "total_sales" in data

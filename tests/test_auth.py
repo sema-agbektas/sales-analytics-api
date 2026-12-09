@@ -5,16 +5,13 @@ from app.main import app
 client = TestClient(app)
 
 
-def test_login_success():
-    response = client.post("/auth/login", json={"email": "sema@example.com", "password": "1234"})
+def test_login_success(test_user):
+    response = client.post("/auth/login", json=test_user)
     assert response.status_code == 200
     assert "access_token" in response.json()
-
-
-def test_login_wrong_password():
-    response = client.post("/auth/login", json={"email": "sema@example.com", "password": "yanlis"})
+def test_login_wrong_password(test_user):
+    response = client.post("/auth/login", json={"email": test_user["email"], "password": "yanlis"})
     assert response.status_code == 401
-
 
 def test_login_wrong_email():
     response = client.post("/auth/login", json={"email": "yok@example.com", "password": "1234"})
