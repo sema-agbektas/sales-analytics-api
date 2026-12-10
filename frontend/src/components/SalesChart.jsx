@@ -13,7 +13,7 @@ export default function SalesChart({ sales, isDarkMode }) {
     date: s.created_at
       ? new Date(s.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
       : "Unknown",
-    amount: s.amount,
+    amount: Number(s.amount),
   }));
 
   const strokeColor = isDarkMode ? "#60a5fa" : "#2563eb"; // blue-400 / blue-600
