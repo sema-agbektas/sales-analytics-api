@@ -23,12 +23,20 @@ def create_sale(
 
 @router.get("", response_model=list[SaleResponse])
 def list_sales(
+    limit: int = Query(50, ge=1, le=100),
+    offset: int = Query(0, ge=0),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    sales = db.query(Sale).filter(Sale.user_id == current_user.id).all()
-    return sales  # Direkt SQLAlchemy modellerini döndür
-
+    sales = (
+        db.query(Sale)
+        .filter(Sale.user_id == current_user.id)
+        .order_by(Sale.created_at.desc(), Sale.id.desc())
+        .offset(offset)
+        .limit(limit)
+        .all()
+    )
+    return sales
 @router.get("/filter")
 def get_sales_filtered(
     days: int = Query(7),

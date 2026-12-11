@@ -32,3 +32,16 @@ def test_create_sale_rejects_three_decimals(auth_headers):
         headers=auth_headers,
     )
     assert response.status_code == 422
+
+def test_list_sales_respects_limit(auth_headers):
+    for amount in [10, 20, 30]:
+        client.post("/sales", json={"amount": amount}, headers=auth_headers)
+
+    response = client.get("/sales?limit=2", headers=auth_headers)
+    assert response.status_code == 200
+    assert len(response.json()) == 2
+
+
+def test_list_sales_rejects_too_large_limit(auth_headers):
+    response = client.get("/sales?limit=500", headers=auth_headers)
+    assert response.status_code == 422
